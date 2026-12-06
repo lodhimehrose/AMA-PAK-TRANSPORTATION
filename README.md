@@ -41,12 +41,15 @@ Email: info@amapaktransportation.com
 
 ## Images
 
+All photos are WebP in two sizes; the browser picks the right one for the screen.
+
 ```
-images/kaaba-page.jpg              Hero book, left page (Makkah)
-images/madinah-dome.jpg            Hero book, right page (Madinah)
-images/kaaba-day.jpg               Makkah Ziyarat section
-images/madinah-masjid-nabawi.jpg   Madinah Ziyarat section
-images/camry.webp, gmc.webp, staria.webp   Fleet cards (transparent background)
+images/kaaba-page-480/760.webp      Hero book, left page (Makkah)
+images/madinah-dome-480/760.webp    Hero book, right page (Madinah)
+images/kaaba-day-640/1100.webp      Makkah Ziyarat section
+images/madinah-nabawi-640/1100.webp Madinah Ziyarat section
+images/camry-760.webp, gmc-760.webp, staria-640.webp   Fleet cards (transparent background)
+images/og-image.jpg                 Preview image when the link is shared (WhatsApp, Facebook)
 ```
 
 Author: Muhammad Mehrose
