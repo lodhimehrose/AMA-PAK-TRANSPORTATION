@@ -514,6 +514,39 @@ img{height:auto}
   .menu-toggle.x span:nth-child(2){opacity:0}
   .menu-toggle.x span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 }
+
+/* =========== v5: LANDSCAPE JOURNEY MAP =========== */
+.route .jmap{position:static;max-width:none;margin:0 0 34px;padding:12px;background:#fbf5e6;border-radius:28px;box-shadow:0 40px 80px -30px rgba(0,0,0,.55);border:1px solid rgba(232,211,154,.35)}
+.jmap-scroll{overflow-x:auto;overflow-y:hidden;border-radius:20px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;outline:none}
+.jmap-scroll .jmap-svg{display:block;width:100%;min-width:900px;height:auto;border-radius:20px}
+.jkey{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;padding:14px 8px 4px;font-size:.8rem;font-weight:700;color:var(--green-900)}
+.jkey span{display:inline-flex;align-items:center;gap:8px}
+.k-line{display:inline-block;width:28px;height:0;border-top:4px dashed #d4a64a}
+.k-line.k-back{border-top-color:#1a9a62}
+.k-line.k-rail{border-top:4px dotted #7d8a93}
+.jkey .swipe{display:none;width:100%;justify-content:center;color:var(--muted);font-weight:600}
+.pn.miq{background:#fff;border:2px solid #3b6fb6;color:#3b6fb6;width:22px;height:22px}
+.pn.rail{background:#7d8a93;border-radius:4px;width:14px;height:14px}
+.pn.town{background:#fff;border:2px solid #8a7550;width:12px;height:12px}
+.pn.air{background:#e8d39a;width:14px;height:14px}
+.route .jlegs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:0 0 26px}
+.route .jlegs::before{left:6%;right:6%;top:20px;bottom:auto;border-left:0;border-top:2px dashed rgba(232,211,154,.35)}
+.route .jlegs li{padding:56px 6px 0 0;text-align:left}
+.route .jlegs li::before{top:0;left:0}
+.route .zcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:22px}
+.route .route-note{text-align:center}
+@media (max-width:1024px){
+  .route .jlegs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}
+  .route .jlegs::before{display:none}
+  .route .zcards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .jkey .swipe{display:flex}
+}
+@media (max-width:620px){
+  .route .jlegs,.route .zcards{grid-template-columns:minmax(0,1fr)}
+  .route .jlegs li{padding:6px 0 6px 56px}
+  .route .jlegs li::before{top:2px}
+  .route .jmap{padding:8px;border-radius:22px}
+}
 </style>
 </head>
 <body>
@@ -881,134 +914,158 @@ img{height:auto}
       <h2>The complete Umrah loop, airport to airport</h2>
       <p>Jeddah to Makkah, on to Madinah, back to Makkah and home from Jeddah, with Ziyarat and hotel transfers in both holy cities.</p>
     </div>
-    <div class="journey">
-      <figure class="jmap reveal">
-        <svg class="jmap-svg" viewBox="0 0 460 870" role="img" aria-labelledby="mapTitle mapDesc">
-<title id="mapTitle">AMA PAK Transportation Umrah route map</title>
-<desc id="mapDesc">Illustrated map of the Hijaz showing the loop Jeddah Airport to Makkah, Makkah to Madinah, Madinah back to Makkah and Makkah to Jeddah Airport, with Ziyarat places around Makkah and Madinah.</desc>
+    <figure class="jmap reveal">
+      <div class="jmap-scroll" id="jmapScroll" tabindex="0" aria-label="Journey map, scroll sideways on small screens"><svg class="jmap-svg" viewBox="0 0 1200 560" role="img" aria-labelledby="mapTitle mapDesc">
+<title id="mapTitle">AMA PAK Transportation Umrah journey map</title>
+<desc id="mapDesc">Illustrated map with north to the right: Jeddah Airport and Makkah on the left, Madinah on the right, the Red Sea along the bottom. It shows the road loop in both directions, the Haramain train line, Miqat points, towns on the way and Ziyarat places.</desc>
 <defs>
-  <linearGradient id="mSea" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9fd3e6"/><stop offset="1" stop-color="#c9ebf3"/></linearGradient>
-  <radialGradient id="mLand" cx=".6" cy=".45" r=".8"><stop offset="0" stop-color="#fbf5e6"/><stop offset="1" stop-color="#efe2c4"/></radialGradient>
+  <linearGradient id="mSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9ebf3"/><stop offset="1" stop-color="#93cce1"/></linearGradient>
+  <radialGradient id="mLand" cx=".5" cy=".35" r=".9"><stop offset="0" stop-color="#fdf8ec"/><stop offset="1" stop-color="#efe2c4"/></radialGradient>
   <marker id="mA1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b8892f"/></marker>
   <marker id="mA2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#14895a"/></marker>
-  <path id="lp2" d="M322 693 C 318 540 330 300 278 126"/><path id="lp3" d="M254 126 C 190 300 230 560 306 697"/>
-  <filter id="mShadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#06301f" flood-opacity=".25"/></filter>
+  <path id="lp2" d="M151.8 195.8 C163.1 206.8 196.8 244.4 220.0 262.0 C243.2 279.6 268.2 293.4 291.0 301.6 C313.8 309.8 315.5 311.5 357.0 311.2 C398.5 310.9 472.8 303.2 540.0 300.0 C607.2 296.8 691.7 299.0 760.0 292.0 C828.3 285.0 903.1 267.4 950.0 258.0 C996.9 248.6 1025.9 239.3 1041.1 235.6"/><path id="lp3" d="M143.8 205.8 C154.5 217.8 184.1 259.0 208.0 278.0 C231.9 297.0 262.2 311.1 287.0 319.6 C311.8 328.1 314.8 329.5 357.0 329.2 C399.2 328.9 472.8 321.2 540.0 318.0 C607.2 314.8 691.7 317.0 760.0 310.0 C828.3 303.0 902.8 285.7 950.0 276.0 C997.2 266.3 1027.6 255.7 1043.1 251.6"/><path id="lpr" d="M132.0 198.4 C135.0 212.0 144.0 257.2 150.0 280.0 C156.0 302.8 154.5 324.0 168.0 335.2 C181.5 346.4 185.0 342.4 231.0 347.2 C277.0 352.0 382.5 359.9 444.0 364.0 C505.5 368.1 540.7 373.5 600.0 372.0 C659.3 370.5 736.7 367.0 800.0 355.0 C863.3 343.0 934.3 316.9 980.0 300.0 C1025.7 283.1 1058.3 261.3 1074.0 253.6"/>
+  <filter id="mShadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#06301f" flood-opacity=".22"/></filter>
 </defs>
-<rect width="460" height="870" fill="url(#mLand)"/>
-<line x1="0" y1="0" x2="0" y2="870" stroke="#d9c79f" stroke-width=".5" opacity=".35"/>
-<line x1="46" y1="0" x2="46" y2="870" stroke="#d9c79f" stroke-width=".5" opacity=".35"/>
-<line x1="92" y1="0" x2="92" y2="870" stroke="#d9c79f" stroke-width=".5" opacity=".35"/>
-<line x1="138" y1="0" x2="138" y2="870" stroke="#d9c79f" stroke-width=".5" opacity=".35"/>
-<line x1="184" y1="0" x2="184" y2="870" stroke="#d9c79f" stroke-width=".5" opacity=".35"/>
-<line x1="230" y1="0" x2="230" y2="870" stroke="#d9c79f" stroke-width=".5" opacity=".35"/>
-<line x1="276" y1="0" x2="276" y2="870" stroke="#d9c79f" stroke-width=".5" opacity=".35"/>
-<line x1="322" y1="0" x2="322" y2="870" stroke="#d9c79f" stroke-width=".5" opacity=".35"/>
-<line x1="368" y1="0" x2="368" y2="870" stroke="#d9c79f" stroke-width=".5" opacity=".35"/>
-<line x1="414" y1="0" x2="414" y2="870" stroke="#d9c79f" stroke-width=".5" opacity=".35"/>
-<line x1="0" y1="0" x2="460" y2="0" stroke="#d9c79f" stroke-width=".5" opacity=".35"/>
-<line x1="0" y1="46" x2="460" y2="46" stroke="#d9c79f" stroke-width=".5" opacity=".35"/>
-<line x1="0" y1="92" x2="460" y2="92" stroke="#d9c79f" stroke-width=".5" opacity=".35"/>
-<line x1="0" y1="138" x2="460" y2="138" stroke="#d9c79f" stroke-width=".5" opacity=".35"/>
-<line x1="0" y1="184" x2="460" y2="184" stroke="#d9c79f" stroke-width=".5" opacity=".35"/>
-<line x1="0" y1="230" x2="460" y2="230" stroke="#d9c79f" stroke-width=".5" opacity=".35"/>
-<line x1="0" y1="276" x2="460" y2="276" stroke="#d9c79f" stroke-width=".5" opacity=".35"/>
-<line x1="0" y1="322" x2="460" y2="322" stroke="#d9c79f" stroke-width=".5" opacity=".35"/>
-<line x1="0" y1="368" x2="460" y2="368" stroke="#d9c79f" stroke-width=".5" opacity=".35"/>
-<line x1="0" y1="414" x2="460" y2="414" stroke="#d9c79f" stroke-width=".5" opacity=".35"/>
-<line x1="0" y1="460" x2="460" y2="460" stroke="#d9c79f" stroke-width=".5" opacity=".35"/>
-<line x1="0" y1="506" x2="460" y2="506" stroke="#d9c79f" stroke-width=".5" opacity=".35"/>
-<line x1="0" y1="552" x2="460" y2="552" stroke="#d9c79f" stroke-width=".5" opacity=".35"/>
-<line x1="0" y1="598" x2="460" y2="598" stroke="#d9c79f" stroke-width=".5" opacity=".35"/>
-<line x1="0" y1="644" x2="460" y2="644" stroke="#d9c79f" stroke-width=".5" opacity=".35"/>
-<line x1="0" y1="690" x2="460" y2="690" stroke="#d9c79f" stroke-width=".5" opacity=".35"/>
-<line x1="0" y1="736" x2="460" y2="736" stroke="#d9c79f" stroke-width=".5" opacity=".35"/>
-<line x1="0" y1="782" x2="460" y2="782" stroke="#d9c79f" stroke-width=".5" opacity=".35"/>
-<line x1="0" y1="828" x2="460" y2="828" stroke="#d9c79f" stroke-width=".5" opacity=".35"/>
-<path d="M-37.5 214.5 C-31.2 221.0 -14.6 235.6 0.0 253.5 C14.6 271.4 34.6 297.4 50.0 321.8 C65.4 346.1 82.9 373.8 92.5 399.8 C102.1 425.8 102.1 448.5 107.5 477.7 C112.9 507.0 119.2 546.0 125.0 575.2 C130.8 604.5 137.9 632.1 142.5 653.3 C147.1 674.4 148.3 682.5 152.5 702.0 C156.7 721.5 160.8 743.3 167.5 770.2 C174.2 797.2 188.3 848.2 192.5 863.8 L192.5 880 L-10 880 L-10 214.5 Z" fill="url(#mSea)"/>
-<path d="M-37.5 214.5 C-31.2 221.0 -14.6 235.6 0.0 253.5 C14.6 271.4 34.6 297.4 50.0 321.8 C65.4 346.1 82.9 373.8 92.5 399.8 C102.1 425.8 102.1 448.5 107.5 477.7 C112.9 507.0 119.2 546.0 125.0 575.2 C130.8 604.5 137.9 632.1 142.5 653.3 C147.1 674.4 148.3 682.5 152.5 702.0 C156.7 721.5 160.8 743.3 167.5 770.2 C174.2 797.2 188.3 848.2 192.5 863.8" fill="none" stroke="#7fbfd4" stroke-width="2.5"/>
-<path d="M-37.5 214.5 C-31.2 221.0 -14.6 235.6 0.0 253.5 C14.6 271.4 34.6 297.4 50.0 321.8 C65.4 346.1 82.9 373.8 92.5 399.8 C102.1 425.8 102.1 448.5 107.5 477.7 C112.9 507.0 119.2 546.0 125.0 575.2 C130.8 604.5 137.9 632.1 142.5 653.3 C147.1 674.4 148.3 682.5 152.5 702.0 C156.7 721.5 160.8 743.3 167.5 770.2 C174.2 797.2 188.3 848.2 192.5 863.8" fill="none" stroke="#fff" stroke-width="1" opacity=".7" transform="translate(-6 0)"/>
-<path d="M17.5 300 q6 -5 12 0 t12 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".75"/>
-<path d="M17.5 340 q6 -5 12 0 t12 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".75"/>
-<path d="M17.5 380 q6 -5 12 0 t12 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".75"/>
-<path d="M17.5 420 q6 -5 12 0 t12 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".75"/>
-<path d="M17.5 460 q6 -5 12 0 t12 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".75"/>
-<path d="M17.5 500 q6 -5 12 0 t12 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".75"/>
-<path d="M17.5 540 q6 -5 12 0 t12 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".75"/>
-<path d="M17.5 580 q6 -5 12 0 t12 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".75"/>
-<path d="M17.5 620 q6 -5 12 0 t12 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".75"/>
-<path d="M17.5 660 q6 -5 12 0 t12 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".75"/>
-<path d="M17.5 700 q6 -5 12 0 t12 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".75"/>
-<path d="M17.5 740 q6 -5 12 0 t12 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".75"/>
-<path d="M17.5 780 q6 -5 12 0 t12 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".75"/>
-<path d="M17.5 820 q6 -5 12 0 t12 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".75"/>
-<g font-family="Plus Jakarta Sans, sans-serif" font-weight="800" fill="#4d97b0" letter-spacing="4" font-size="13" opacity=".9"><text transform="translate(40 640) rotate(-72)">RED SEA</text></g>
-<text transform="translate(62 690) rotate(-72)" font-family="Amiri, serif" font-size="15" fill="#4d97b0">البحر الأحمر</text>
-<path d="M369.7 230.0 L380.0 217.4 L390.3 230.0Z" fill="#e2cc9c"/><path d="M380.0 217.4 L390.3 230.0 L382.3 230.0Z" fill="#cfb27a"/>
-<path d="M402.6 300.0 L410.0 291.0 L417.4 300.0Z" fill="#e2cc9c"/><path d="M410.0 291.0 L417.4 300.0 L411.6 300.0Z" fill="#cfb27a"/>
-<path d="M360.4 330.0 L372.0 315.8 L383.6 330.0Z" fill="#e2cc9c"/><path d="M372.0 315.8 L383.6 330.0 L374.6 330.0Z" fill="#cfb27a"/>
-<path d="M408.5 380.0 L420.0 365.9 L431.5 380.0Z" fill="#e2cc9c"/><path d="M420.0 365.9 L431.5 380.0 L422.6 380.0Z" fill="#cfb27a"/>
-<path d="M384.9 430.0 L395.0 417.6 L405.1 430.0Z" fill="#e2cc9c"/><path d="M395.0 417.6 L405.1 430.0 L397.3 430.0Z" fill="#cfb27a"/>
-<path d="M420.0 470.0 L430.0 457.8 L440.0 470.0Z" fill="#e2cc9c"/><path d="M430.0 457.8 L440.0 470.0 L432.2 470.0Z" fill="#cfb27a"/>
-<path d="M372.1 520.0 L380.0 510.3 L387.9 520.0Z" fill="#e2cc9c"/><path d="M380.0 510.3 L387.9 520.0 L381.8 520.0Z" fill="#cfb27a"/>
-<path d="M407.7 560.0 L415.0 551.1 L422.3 560.0Z" fill="#e2cc9c"/><path d="M415.0 551.1 L422.3 560.0 L416.6 560.0Z" fill="#cfb27a"/>
-<path d="M355.4 600.0 L365.0 588.3 L374.6 600.0Z" fill="#e2cc9c"/><path d="M365.0 588.3 L374.6 600.0 L367.1 600.0Z" fill="#cfb27a"/>
-<path d="M432.5 620.0 L440.0 610.9 L447.5 620.0Z" fill="#e2cc9c"/><path d="M440.0 610.9 L447.5 620.0 L441.7 620.0Z" fill="#cfb27a"/>
-<path d="M141.9 330.0 L150.0 320.2 L158.1 330.0Z" fill="#e2cc9c"/><path d="M150.0 320.2 L158.1 330.0 L151.8 330.0Z" fill="#cfb27a"/>
-<path d="M166.7 380.0 L175.0 369.9 L183.3 380.0Z" fill="#e2cc9c"/><path d="M175.0 369.9 L183.3 380.0 L176.8 380.0Z" fill="#cfb27a"/>
-<path d="M132.7 420.0 L140.0 411.0 L147.3 420.0Z" fill="#e2cc9c"/><path d="M140.0 411.0 L147.3 420.0 L141.6 420.0Z" fill="#cfb27a"/>
-<path d="M175.7 460.0 L185.0 448.6 L194.3 460.0Z" fill="#e2cc9c"/><path d="M185.0 448.6 L194.3 460.0 L187.1 460.0Z" fill="#cfb27a"/>
-<path d="M150.8 520.0 L160.0 508.8 L169.2 520.0Z" fill="#e2cc9c"/><path d="M160.0 508.8 L169.2 520.0 L162.0 520.0Z" fill="#cfb27a"/>
-<path d="M189.0 600.0 L200.0 586.6 L211.0 600.0Z" fill="#e2cc9c"/><path d="M200.0 586.6 L211.0 600.0 L202.4 600.0Z" fill="#cfb27a"/>
-<path d="M385.5 180.0 L395.0 168.3 L404.5 180.0Z" fill="#e2cc9c"/><path d="M395.0 168.3 L404.5 180.0 L397.1 180.0Z" fill="#cfb27a"/>
-<path d="M424.9 520.0 L435.0 507.7 L445.1 520.0Z" fill="#e2cc9c"/><path d="M435.0 507.7 L445.1 520.0 L437.2 520.0Z" fill="#cfb27a"/>
-<text transform="translate(432 430) rotate(90)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" letter-spacing="6" fill="#c8ad78">AL-HIJAZ</text>
-<circle cx="60.0" cy="257.4" r="3" fill="#a68c5c"/><text x="68.0" y="261.4" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#8a7550">Badr</text>
-<circle cx="120.0" cy="438.8" r="3" fill="#a68c5c"/><text x="128.0" y="442.8" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#8a7550">Rabigh</text>
-<text x="446" y="652" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#8a7550">Taif →</text>
-<g transform="translate(415 250)" opacity=".9"><circle r="20" fill="#fff" stroke="#d9c79f"/><path d="M0 -16 L5 0 L0 16 L-5 0Z" fill="#d9c79f"/><path d="M0 -16 L5 0 L-5 0Z" fill="#0a4a30"/><text y="-23" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800" fill="#0a4a30">N</text></g>
-<g fill="none" stroke-linecap="round"><path d="M164 672 Q 238 640 309 698" stroke="#d4a64a" stroke-width="4" class="mroute" marker-end="url(#mA1)"/><path d="M322 693 C 318 540 330 300 278 126" stroke="#d4a64a" stroke-width="4" class="mroute" marker-end="url(#mA1)"/><path d="M254 126 C 190 300 230 560 306 697" stroke="#1a9a62" stroke-width="4" class="mroute" marker-end="url(#mA2)"/><path d="M306 718 Q 240 748 164 694" stroke="#1a9a62" stroke-width="4" class="mroute" marker-end="url(#mA2)"/></g>
-<g font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700"><text dy="-8" fill="#9a7426"><textPath href="#lp2" startOffset="30%">Makkah → Madinah · about 450 km</textPath></text><text dy="16" fill="#0d6b44"><textPath href="#lp3" startOffset="22%">Madinah → Makkah</textPath></text></g>
-<text x="236" y="634" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#9a7426">about 80 km</text>
-<circle r="6" fill="#fff" stroke="#0a4a30" stroke-width="2.5"><animateMotion dur="14s" repeatCount="indefinite" rotate="auto" path="M164 672 Q 238 640 309 698 L322 693 C 318 540 330 300 278 126 L254 126 C 190 300 230 560 306 697 L306 718 Q 240 748 164 694 Z"/></circle>
-<g filter="url(#mShadow)"><circle cx="148" cy="632" r="12" fill="#0a4a30"/><path transform="translate(141 625) scale(.58)" d="M2 16l20-6-2-3-7 2-5-5-2 1 3 6-5 1-2-2-1 1 2 4z" fill="#e8d39a"/></g><text x="130" y="636" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#0a4a30">JED</text>
-<g filter="url(#mShadow)"><circle cx="340" cy="64" r="12" fill="#0a4a30"/><path transform="translate(333 57) scale(.58)" d="M2 16l20-6-2-3-7 2-5-5-2 1 3 6-5 1-2-2-1 1 2 4z" fill="#e8d39a"/></g><text x="358" y="68" text-anchor="start" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#0a4a30">MED</text>
-<g class="pin" filter="url(#mShadow)"><circle cx="352" cy="670" r="11" fill="#c9a24a" stroke="#fff" stroke-width="2"/><text x="352" y="674" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#fff">1</text><title>Jabal al-Noor</title></g>
-<g class="pin" filter="url(#mShadow)"><circle cx="368" cy="695" r="11" fill="#c9a24a" stroke="#fff" stroke-width="2"/><text x="368" y="699" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#fff">2</text><title>Masjid Ji'ranah</title></g>
-<g class="pin" filter="url(#mShadow)"><circle cx="367" cy="725" r="11" fill="#c9a24a" stroke="#fff" stroke-width="2"/><text x="367" y="729" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#fff">3</text><title>Mina</title></g>
-<g class="pin" filter="url(#mShadow)"><circle cx="349" cy="749" r="11" fill="#c9a24a" stroke="#fff" stroke-width="2"/><text x="349" y="753" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#fff">4</text><title>Muzdalifah</title></g>
-<g class="pin" filter="url(#mShadow)"><circle cx="409" cy="740" r="11" fill="#c9a24a" stroke="#fff" stroke-width="2"/><text x="409" y="744" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#fff">5</text><title>Arafat</title></g>
-<g class="pin" filter="url(#mShadow)"><circle cx="320" cy="758" r="11" fill="#c9a24a" stroke="#fff" stroke-width="2"/><text x="320" y="762" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#fff">6</text><title>Jabal Thawr</title></g>
-<g class="pin" filter="url(#mShadow)"><circle cx="291" cy="749" r="11" fill="#c9a24a" stroke="#fff" stroke-width="2"/><text x="291" y="753" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#fff">7</text><title>Masjid Aisha (Taneem)</title></g>
-<g class="pin" filter="url(#mShadow)"><circle cx="318" cy="150" r="11" fill="#14895a" stroke="#fff" stroke-width="2"/><text x="318" y="154" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#fff">8</text><title>Masjid Quba</title></g>
-<g class="pin" filter="url(#mShadow)"><circle cx="226" cy="84" r="11" fill="#14895a" stroke="#fff" stroke-width="2"/><text x="226" y="88" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#fff">9</text><title>Masjid al-Qiblatain</title></g>
-<g class="pin" filter="url(#mShadow)"><circle cx="274" cy="52" r="11" fill="#14895a" stroke="#fff" stroke-width="2"/><text x="274" y="56" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#fff">10</text><title>Mount Uhud</title></g>
-<g class="pin" filter="url(#mShadow)"><circle cx="232" cy="46" r="11" fill="#14895a" stroke="#fff" stroke-width="2"/><text x="232" y="50" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#fff">11</text><title>Seven Mosques</title></g>
-<g class="pin" filter="url(#mShadow)"><circle cx="306" cy="102" r="11" fill="#14895a" stroke="#fff" stroke-width="2"/><text x="306" y="106" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#fff">12</text><title>Jannat al-Baqi</title></g>
-<g class="pin" filter="url(#mShadow)"><circle cx="345" cy="122" r="11" fill="#14895a" stroke="#fff" stroke-width="2"/><text x="345" y="126" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#fff">13</text><title>Date Farms</title></g>
-<circle class="pulse" cx="155.0" cy="684.5" r="13" fill="none" stroke="#d4a64a" stroke-width="2"/><circle cx="155.0" cy="684.5" r="12" fill="#fff" stroke="#d4a64a" stroke-width="4" filter="url(#mShadow)"/><circle cx="155.0" cy="684.5" r="4.5" fill="#0a4a30"/>
-<circle class="pulse" cx="320.0" cy="707.8" r="13" fill="none" stroke="#d4a64a" stroke-width="2"/><circle cx="320.0" cy="707.8" r="12" fill="#fff" stroke="#d4a64a" stroke-width="4" filter="url(#mShadow)"/><circle cx="320.0" cy="707.8" r="4.5" fill="#0a4a30"/>
-<circle class="pulse" cx="265.0" cy="113.1" r="13" fill="none" stroke="#1a9a62" stroke-width="2"/><circle cx="265.0" cy="113.1" r="12" fill="#fff" stroke="#1a9a62" stroke-width="4" filter="url(#mShadow)"/><circle cx="265.0" cy="113.1" r="4.5" fill="#0a4a30"/>
-<g filter="url(#mShadow)"><rect x="26" y="148" width="194" height="66" rx="14" fill="#0a4a30" stroke="#3fd08a" stroke-width="2"/></g><text x="123.0" y="169" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="800" fill="#fff">Madinah al-Munawwarah</text><text x="123.0" y="190" text-anchor="middle" font-family="Amiri, serif" font-size="16" fill="#e8d39a">المدينة المنورة</text><text x="123.0" y="206" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="800" letter-spacing="1.4" fill="#7fe0b0">ZIYARAT + HOTEL</text>
-<g filter="url(#mShadow)"><rect x="223" y="786" width="196" height="66" rx="14" fill="#0a4a30" stroke="#e8d39a" stroke-width="2"/></g><text x="321.0" y="807" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="800" fill="#fff">Makkah al-Mukarramah</text><text x="321.0" y="828" text-anchor="middle" font-family="Amiri, serif" font-size="16" fill="#e8d39a">مكة المكرمة</text><text x="321.0" y="844" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="800" letter-spacing="1.4" fill="#7fe0b0">ZIYARAT + HOTEL</text>
-<g filter="url(#mShadow)"><rect x="12" y="706" width="138" height="50" rx="14" fill="#0a4a30" stroke="#e8d39a" stroke-width="2"/></g><text x="81.0" y="727" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="800" fill="#fff">Jeddah Airport</text><text x="81.0" y="748" text-anchor="middle" font-family="Amiri, serif" font-size="16" fill="#e8d39a">مطار جدة</text>
-</svg>
-        <figcaption class="jkey"><span><i class="k-out"></i>Outbound</span><span><i class="k-back"></i>Return</span><span><i class="pn gold">1</i>Makkah Ziyarat</span><span><i class="pn green">8</i>Madinah Ziyarat</span></figcaption>
-      </figure>
-      <div class="jside">
-        <ol class="jlegs reveal">
+<rect width="1200" height="560" fill="url(#mLand)"/>
+<line x1="0" y1="0" x2="0" y2="560" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="50" y1="0" x2="50" y2="560" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="100" y1="0" x2="100" y2="560" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="150" y1="0" x2="150" y2="560" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="200" y1="0" x2="200" y2="560" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="250" y1="0" x2="250" y2="560" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="300" y1="0" x2="300" y2="560" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="350" y1="0" x2="350" y2="560" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="400" y1="0" x2="400" y2="560" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="450" y1="0" x2="450" y2="560" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="500" y1="0" x2="500" y2="560" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="550" y1="0" x2="550" y2="560" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="600" y1="0" x2="600" y2="560" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="650" y1="0" x2="650" y2="560" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="700" y1="0" x2="700" y2="560" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="750" y1="0" x2="750" y2="560" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="800" y1="0" x2="800" y2="560" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="850" y1="0" x2="850" y2="560" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="900" y1="0" x2="900" y2="560" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="950" y1="0" x2="950" y2="560" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="1000" y1="0" x2="1000" y2="560" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="1050" y1="0" x2="1050" y2="560" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="1100" y1="0" x2="1100" y2="560" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="1150" y1="0" x2="1150" y2="560" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="0" y1="0" x2="1200" y2="0" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="0" y1="50" x2="1200" y2="50" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="0" y1="100" x2="1200" y2="100" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="0" y1="150" x2="1200" y2="150" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="0" y1="200" x2="1200" y2="200" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="0" y1="250" x2="1200" y2="250" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="0" y1="300" x2="1200" y2="300" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="0" y1="350" x2="1200" y2="350" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="0" y1="400" x2="1200" y2="400" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="0" y1="450" x2="1200" y2="450" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="0" y1="500" x2="1200" y2="500" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<line x1="0" y1="550" x2="1200" y2="550" stroke="#dccaa0" stroke-width=".5" opacity=".35"/>
+<path d="M-15.0 328.0 C-5.0 329.2 17.5 331.6 45.0 335.2 C72.5 338.8 120.0 345.6 150.0 349.6 C180.0 353.6 192.5 354.8 225.0 359.2 C257.5 363.6 300.0 370.4 345.0 376.0 C390.0 381.6 450.0 387.6 495.0 392.8 C540.0 398.0 575.0 398.0 615.0 407.2 C655.0 416.4 697.5 433.2 735.0 448.0 C772.5 462.8 812.5 482.0 840.0 496.0 C867.5 510.0 875.0 518.0 900.0 532.0 C925.0 546.0 960.0 566.0 990.0 580.0 C1020.0 594.0 1065.0 610.0 1080.0 616.0 L1220 580 L-20 580 L-20 328.0 Z" fill="url(#mSea)"/>
+<path d="M-15.0 328.0 C-5.0 329.2 17.5 331.6 45.0 335.2 C72.5 338.8 120.0 345.6 150.0 349.6 C180.0 353.6 192.5 354.8 225.0 359.2 C257.5 363.6 300.0 370.4 345.0 376.0 C390.0 381.6 450.0 387.6 495.0 392.8 C540.0 398.0 575.0 398.0 615.0 407.2 C655.0 416.4 697.5 433.2 735.0 448.0 C772.5 462.8 812.5 482.0 840.0 496.0 C867.5 510.0 875.0 518.0 900.0 532.0 C925.0 546.0 960.0 566.0 990.0 580.0 C1020.0 594.0 1065.0 610.0 1080.0 616.0" fill="none" stroke="#7fbfd4" stroke-width="2.5"/>
+<path d="M40.0 472.0 q7 -6 14 0 t14 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/>
+<path d="M135.0 473.9 q7 -6 14 0 t14 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/>
+<path d="M230.0 474.7 q7 -6 14 0 t14 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/>
+<path d="M325.0 477.1 q7 -6 14 0 t14 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/>
+<path d="M420.0 473.8 q7 -6 14 0 t14 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/>
+<path d="M515.0 476.8 q7 -6 14 0 t14 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/>
+<path d="M610.0 462.5 q7 -6 14 0 t14 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/>
+<path d="M85.0 508.8 q7 -6 14 0 t14 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/>
+<path d="M180.0 514.5 q7 -6 14 0 t14 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/>
+<path d="M275.0 510.9 q7 -6 14 0 t14 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/>
+<path d="M370.0 515.7 q7 -6 14 0 t14 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/>
+<path d="M465.0 516.2 q7 -6 14 0 t14 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/>
+<path d="M560.0 507.2 q7 -6 14 0 t14 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/>
+<path d="M655.0 510.5 q7 -6 14 0 t14 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/>
+<text x="250" y="505" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="800" letter-spacing="7" fill="#4d97b0">RED SEA</text>
+<text x="270" y="530" font-family="Amiri, serif" font-size="17" fill="#4d97b0">البحر الأحمر</text>
+<path d="M288.0 110.0 L300.0 95.6 L312.0 110.0Z" fill="#e4cf9f"/><path d="M300.0 95.6 L312.0 110.0 L302.4 110.0Z" fill="#cfb27a"/>
+<path d="M351.3 160.0 L360.0 149.6 L368.7 160.0Z" fill="#e4cf9f"/><path d="M360.0 149.6 L368.7 160.0 L361.7 160.0Z" fill="#cfb27a"/>
+<path d="M418.9 95.0 L430.0 81.7 L441.1 95.0Z" fill="#e4cf9f"/><path d="M430.0 81.7 L441.1 95.0 L432.2 95.0Z" fill="#cfb27a"/>
+<path d="M481.4 175.0 L490.0 164.6 L498.6 175.0Z" fill="#e4cf9f"/><path d="M490.0 164.6 L498.6 175.0 L491.7 175.0Z" fill="#cfb27a"/>
+<path d="M552.0 120.0 L560.0 110.4 L568.0 120.0Z" fill="#e4cf9f"/><path d="M560.0 110.4 L568.0 120.0 L561.6 120.0Z" fill="#cfb27a"/>
+<path d="M607.6 200.0 L620.0 185.2 L632.4 200.0Z" fill="#e4cf9f"/><path d="M620.0 185.2 L632.4 200.0 L622.5 200.0Z" fill="#cfb27a"/>
+<path d="M681.0 140.0 L690.0 129.1 L699.0 140.0Z" fill="#e4cf9f"/><path d="M690.0 129.1 L699.0 140.0 L691.8 140.0Z" fill="#cfb27a"/>
+<path d="M750.9 90.0 L760.0 79.1 L769.1 90.0Z" fill="#e4cf9f"/><path d="M760.0 79.1 L769.1 90.0 L761.8 90.0Z" fill="#cfb27a"/>
+<path d="M807.1 190.0 L820.0 174.5 L832.9 190.0Z" fill="#e4cf9f"/><path d="M820.0 174.5 L832.9 190.0 L822.6 190.0Z" fill="#cfb27a"/>
+<path d="M867.6 130.0 L880.0 115.2 L892.4 130.0Z" fill="#e4cf9f"/><path d="M880.0 115.2 L892.4 130.0 L882.5 130.0Z" fill="#cfb27a"/>
+<path d="M930.6 200.0 L940.0 188.7 L949.4 200.0Z" fill="#e4cf9f"/><path d="M940.0 188.7 L949.4 200.0 L941.9 200.0Z" fill="#cfb27a"/>
+<path d="M507.2 230.0 L520.0 214.6 L532.8 230.0Z" fill="#e4cf9f"/><path d="M520.0 214.6 L532.8 230.0 L522.6 230.0Z" fill="#cfb27a"/>
+<path d="M689.3 235.0 L700.0 222.2 L710.7 235.0Z" fill="#e4cf9f"/><path d="M700.0 222.2 L710.7 235.0 L702.1 235.0Z" fill="#cfb27a"/>
+<path d="M388.6 215.0 L400.0 201.3 L411.4 215.0Z" fill="#e4cf9f"/><path d="M400.0 201.3 L411.4 215.0 L402.3 215.0Z" fill="#cfb27a"/>
+<path d="M971.0 110.0 L980.0 99.2 L989.0 110.0Z" fill="#e4cf9f"/><path d="M980.0 99.2 L989.0 110.0 L981.8 110.0Z" fill="#cfb27a"/>
+<path d="M242.3 190.0 L255.0 174.8 L267.7 190.0Z" fill="#e4cf9f"/><path d="M255.0 174.8 L267.7 190.0 L257.5 190.0Z" fill="#cfb27a"/>
+<path d="M1138.5 360.0 L1150.0 346.3 L1161.5 360.0Z" fill="#e4cf9f"/><path d="M1150.0 346.3 L1161.5 360.0 L1152.3 360.0Z" fill="#cfb27a"/>
+<path d="M1087.2 420.0 L1100.0 404.6 L1112.8 420.0Z" fill="#e4cf9f"/><path d="M1100.0 404.6 L1112.8 420.0 L1102.6 420.0Z" fill="#cfb27a"/>
+<path d="M1157.5 300.0 L1170.0 285.0 L1182.5 300.0Z" fill="#e4cf9f"/><path d="M1170.0 285.0 L1182.5 300.0 L1172.5 300.0Z" fill="#cfb27a"/>
+<path d="M650.5 420.0 L660.0 408.6 L669.5 420.0Z" fill="#e4cf9f"/><path d="M660.0 408.6 L669.5 420.0 L661.9 420.0Z" fill="#cfb27a"/>
+<path d="M550.2 450.0 L560.0 438.2 L569.8 450.0Z" fill="#e4cf9f"/><path d="M560.0 438.2 L569.8 450.0 L562.0 450.0Z" fill="#cfb27a"/>
+<text x="640" y="62" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" letter-spacing="9" fill="#c8ad78">AL-HIJAZ</text>
+<g transform="translate(1135 495)"><circle r="24" fill="#fff" stroke="#d9c79f"/>
+<path d="M-18 0 L0 -5 L18 0 L0 5Z" fill="#d9c79f"/><path d="M18 0 L0 -5 L0 5Z" fill="#0a4a30"/>
+<text x="31" y="4" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#0a4a30">N</text></g>
+<path d="M132.0 198.4 C135.0 212.0 144.0 257.2 150.0 280.0 C156.0 302.8 154.5 324.0 168.0 335.2 C181.5 346.4 185.0 342.4 231.0 347.2 C277.0 352.0 382.5 359.9 444.0 364.0 C505.5 368.1 540.7 373.5 600.0 372.0 C659.3 370.5 736.7 367.0 800.0 355.0 C863.3 343.0 934.3 316.9 980.0 300.0 C1025.7 283.1 1058.3 261.3 1074.0 253.6" fill="none" stroke="#7d8a93" stroke-width="5" stroke-linecap="round" opacity=".55"/><path d="M132.0 198.4 C135.0 212.0 144.0 257.2 150.0 280.0 C156.0 302.8 154.5 324.0 168.0 335.2 C181.5 346.4 185.0 342.4 231.0 347.2 C277.0 352.0 382.5 359.9 444.0 364.0 C505.5 368.1 540.7 373.5 600.0 372.0 C659.3 370.5 736.7 367.0 800.0 355.0 C863.3 343.0 934.3 316.9 980.0 300.0 C1025.7 283.1 1058.3 261.3 1074.0 253.6" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 6" opacity=".9"/>
+<text font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#5f6d76" dy="22"><textPath href="#lpr" startOffset="60%">Haramain High-Speed Railway</textPath></text>
+<rect x="127.0" y="193.4" width="10" height="10" rx="2" fill="#fff" stroke="#5f6d76" stroke-width="2.5"><title>Makkah train station</title></rect>
+<rect x="163.0" y="330.2" width="10" height="10" rx="2" fill="#fff" stroke="#5f6d76" stroke-width="2.5"><title>Jeddah train station</title></rect>
+<rect x="226.0" y="342.2" width="10" height="10" rx="2" fill="#fff" stroke="#5f6d76" stroke-width="2.5"><title>KAIA Airport train station</title></rect>
+<rect x="439.0" y="359.0" width="10" height="10" rx="2" fill="#fff" stroke="#5f6d76" stroke-width="2.5"><title>KAEC train station</title></rect>
+<rect x="1069.0" y="248.6" width="10" height="10" rx="2" fill="#fff" stroke="#5f6d76" stroke-width="2.5"><title>Madinah train station</title></rect>
+<text x="444.0" y="386.0" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#5f6d76">KAEC station</text>
+<g fill="none" stroke-linecap="round"><path d="M213.0 338.6 Q 205 255 145.8 201.8" stroke="#d4a64a" stroke-width="4.5" class="mroute" marker-end="url(#mA1)"/><path d="M151.8 195.8 C163.1 206.8 196.8 244.4 220.0 262.0 C243.2 279.6 268.2 293.4 291.0 301.6 C313.8 309.8 315.5 311.5 357.0 311.2 C398.5 310.9 472.8 303.2 540.0 300.0 C607.2 296.8 691.7 299.0 760.0 292.0 C828.3 285.0 903.1 267.4 950.0 258.0 C996.9 248.6 1025.9 239.3 1041.1 235.6" stroke="#d4a64a" stroke-width="4.5" class="mroute" marker-end="url(#mA1)"/><path d="M1043.1 251.6 C1027.6 255.7 997.2 266.3 950.0 276.0 C902.8 285.7 828.3 303.0 760.0 310.0 C691.7 317.0 607.2 314.8 540.0 318.0 C472.8 321.2 399.2 328.9 357.0 329.2 C314.8 329.5 311.8 328.1 287.0 319.6 C262.2 311.1 231.9 297.0 208.0 278.0 C184.1 259.0 154.5 217.8 143.8 205.8" stroke="#1a9a62" stroke-width="4.5" class="mroute" marker-end="url(#mA2)"/><path d="M133.8 201.8 Q 150 290 201.0 344.6" stroke="#1a9a62" stroke-width="4.5" class="mroute" marker-end="url(#mA2)"/></g>
+<g font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800"><text dy="-10" fill="#9a7426"><textPath href="#lp2" startOffset="40%">Makkah → Madinah · about 450 km</textPath></text><text dy="22" fill="#0d6b44"><textPath href="#lp3" startOffset="60%">Madinah → Makkah (return)</textPath></text></g>
+<text x="236" y="236" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#9a7426">about 80 km</text>
+<circle r="6.5" fill="#fff" stroke="#0a4a30" stroke-width="2.5"><animateMotion dur="16s" repeatCount="indefinite" path="M213.0 338.6 Q 205 255 145.8 201.8 L151.8 195.8 L151.8 195.8 C163.1 206.8 196.8 244.4 220.0 262.0 C243.2 279.6 268.2 293.4 291.0 301.6 C313.8 309.8 315.5 311.5 357.0 311.2 C398.5 310.9 472.8 303.2 540.0 300.0 C607.2 296.8 691.7 299.0 760.0 292.0 C828.3 285.0 903.1 267.4 950.0 258.0 C996.9 248.6 1025.9 239.3 1041.1 235.6 L1043.1 251.6 L1043.1 251.6 C1027.6 255.7 997.2 266.3 950.0 276.0 C902.8 285.7 828.3 303.0 760.0 310.0 C691.7 317.0 607.2 314.8 540.0 318.0 C472.8 321.2 399.2 328.9 357.0 329.2 C314.8 329.5 311.8 328.1 287.0 319.6 C262.2 311.1 231.9 297.0 208.0 278.0 C184.1 259.0 154.5 217.8 143.8 205.8 L133.8 201.8 Q 150 290 201.0 344.6 Z"/></circle>
+<circle cx="291.0" cy="301.6" r="4" fill="#fff" stroke="#8a7550" stroke-width="2"/><text x="291.0" y="287.6" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#7a6544">Usfan</text>
+<circle cx="357.0" cy="311.2" r="4" fill="#fff" stroke="#8a7550" stroke-width="2"/><text x="357.0" y="297.2" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#7a6544">Khulais</text>
+<circle cx="555.0" cy="380.8" r="4" fill="#fff" stroke="#8a7550" stroke-width="2"/><text x="555.0" y="402.8" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#7a6544">Rabigh</text>
+<circle cx="834.0" cy="438.4" r="4" fill="#fff" stroke="#8a7550" stroke-width="2"/><text x="834.0" y="460.4" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#7a6544">Badr</text>
+<circle cx="96.0" cy="48.4" r="4" fill="#fff" stroke="#8a7550" stroke-width="2"/><text x="106.0" y="52.4" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#7a6544">Taif</text>
+<g filter="url(#mShadow)"><circle cx="525.0" cy="346.4" r="10" fill="#fff" stroke="#3b6fb6" stroke-width="3"/><text x="525.0" y="350.4" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800" fill="#3b6fb6">M</text></g><text x="509.0" y="350.4" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#3b6fb6">Miqat Al-Juhfah</text>
+<g filter="url(#mShadow)"><circle cx="965.0" cy="336.0" r="10" fill="#fff" stroke="#3b6fb6" stroke-width="3"/><text x="965.0" y="340.0" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800" fill="#3b6fb6">M</text></g><text x="965.0" y="364.0" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#3b6fb6">Miqat Dhul Hulaifah (Abyar Ali)</text>
+<g filter="url(#mShadow)"><circle cx="1118.0" cy="172.0" r="13" fill="#0a4a30"/><path transform="translate(1110.5 164.5) scale(.62)" d="M2 16l20-6-2-3-7 2-5-5-2 1 3 6-5 1-2-2-1 1 2 4z" fill="#e8d39a"/></g><text x="1136.0" y="176.0" text-anchor="start" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#0a4a30">MED</text>
+<g filter="url(#mShadow)"><circle cx="190.6" cy="172.0" r="11.5" fill="#c9a24a" stroke="#fff" stroke-width="2"/><text x="190.6" y="176.0" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#fff">1</text><title>Jabal al-Noor</title></g>
+<g filter="url(#mShadow)"><circle cx="176.5" cy="148.4" r="11.5" fill="#c9a24a" stroke="#fff" stroke-width="2"/><text x="176.5" y="152.4" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#fff">2</text><title>Masjid Ji'ranah</title></g>
+<g filter="url(#mShadow)"><circle cx="149.0" cy="138.3" r="11.5" fill="#c9a24a" stroke="#fff" stroke-width="2"/><text x="149.0" y="142.3" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#fff">3</text><title>Mina</title></g>
+<g filter="url(#mShadow)"><circle cx="121.5" cy="139.7" r="11.5" fill="#c9a24a" stroke="#fff" stroke-width="2"/><text x="121.5" y="143.7" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#fff">4</text><title>Muzdalifah</title></g>
+<g filter="url(#mShadow)"><circle cx="131.5" cy="92.3" r="11.5" fill="#c9a24a" stroke="#fff" stroke-width="2"/><text x="131.5" y="96.3" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#fff">5</text><title>Arafat</title></g>
+<g filter="url(#mShadow)"><circle cx="90.3" cy="197.0" r="11.5" fill="#c9a24a" stroke="#fff" stroke-width="2"/><text x="90.3" y="201.0" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#fff">6</text><title>Jabal Thawr</title></g>
+<g filter="url(#mShadow)"><circle cx="99.2" cy="223.0" r="11.5" fill="#c9a24a" stroke="#fff" stroke-width="2"/><text x="99.2" y="227.0" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#fff">7</text><title>Masjid Aisha (Taneem)</title></g>
+<g filter="url(#mShadow)"><circle cx="1031.6" cy="285.7" r="11.5" fill="#14895a" stroke="#fff" stroke-width="2"/><text x="1031.6" y="289.7" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#fff">8</text><title>Masjid Quba</title></g>
+<g filter="url(#mShadow)"><circle cx="1093.7" cy="276.4" r="11.5" fill="#14895a" stroke="#fff" stroke-width="2"/><text x="1093.7" y="280.4" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#fff">9</text><title>Masjid al-Qiblatain</title></g>
+<g filter="url(#mShadow)"><circle cx="1106.6" cy="234.4" r="11.5" fill="#14895a" stroke="#fff" stroke-width="2"/><text x="1106.6" y="238.4" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#fff">10</text><title>Mount Uhud</title></g>
+<g filter="url(#mShadow)"><circle cx="1065.9" cy="292.5" r="11.5" fill="#14895a" stroke="#fff" stroke-width="2"/><text x="1065.9" y="296.5" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#fff">11</text><title>Seven Mosques</title></g>
+<g filter="url(#mShadow)"><circle cx="1082.7" cy="197.5" r="11.5" fill="#14895a" stroke="#fff" stroke-width="2"/><text x="1082.7" y="201.5" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#fff">12</text><title>Jannat al-Baqi</title></g>
+<g filter="url(#mShadow)"><circle cx="1045.7" cy="188.4" r="11.5" fill="#14895a" stroke="#fff" stroke-width="2"/><text x="1045.7" y="192.4" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#fff">13</text><title>Date Farms</title></g>
+<circle class="pulse" cx="219.0" cy="350.6" r="14" fill="none" stroke="#d4a64a" stroke-width="2"/><circle cx="219.0" cy="350.6" r="13" fill="#fff" stroke="#d4a64a" stroke-width="4" filter="url(#mShadow)"/><circle cx="219.0" cy="350.6" r="5" fill="#0a4a30"/>
+<circle class="pulse" cx="141.8" cy="189.8" r="14" fill="none" stroke="#d4a64a" stroke-width="2"/><circle cx="141.8" cy="189.8" r="13" fill="#fff" stroke="#d4a64a" stroke-width="4" filter="url(#mShadow)"/><circle cx="141.8" cy="189.8" r="5" fill="#0a4a30"/>
+<circle class="pulse" cx="1055.1" cy="241.6" r="14" fill="none" stroke="#1a9a62" stroke-width="2"/><circle cx="1055.1" cy="241.6" r="13" fill="#fff" stroke="#1a9a62" stroke-width="4" filter="url(#mShadow)"/><circle cx="1055.1" cy="241.6" r="5" fill="#0a4a30"/>
+<g filter="url(#mShadow)"><rect x="214" y="74" width="204" height="66" rx="14" fill="#0a4a30" stroke="#e8d39a" stroke-width="2"/></g><text x="316.0" y="95" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="800" fill="#fff">Makkah al-Mukarramah</text><text x="316.0" y="116" text-anchor="middle" font-family="Amiri, serif" font-size="16" fill="#e8d39a">مكة المكرمة</text><text x="316.0" y="132" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="800" letter-spacing="1.4" fill="#7fe0b0">ZIYARAT + HOTEL</text>
+<g filter="url(#mShadow)"><rect x="806" y="120" width="210" height="66" rx="14" fill="#0a4a30" stroke="#3fd08a" stroke-width="2"/></g><text x="911.0" y="141" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="800" fill="#fff">Madinah al-Munawwarah</text><text x="911.0" y="162" text-anchor="middle" font-family="Amiri, serif" font-size="16" fill="#e8d39a">المدينة المنورة</text><text x="911.0" y="178" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="800" letter-spacing="1.4" fill="#7fe0b0">ZIYARAT + HOTEL</text>
+<g filter="url(#mShadow)"><rect x="36" y="400" width="170" height="52" rx="14" fill="#0a4a30" stroke="#e8d39a" stroke-width="2"/></g><text x="121.0" y="421" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="800" fill="#fff">Jeddah Airport (JED)</text><text x="121.0" y="442" text-anchor="middle" font-family="Amiri, serif" font-size="16" fill="#e8d39a">مطار جدة</text>
+</svg></div>
+      <figcaption class="jkey">
+        <span><i class="k-line k-out"></i>Outbound road</span><span><i class="k-line k-back"></i>Return road</span>
+        <span><i class="k-line k-rail"></i>Haramain train</span><span><i class="pn miq">M</i>Miqat</span>
+        <span><i class="pn gold">1</i>Makkah Ziyarat</span><span><i class="pn green">8</i>Madinah Ziyarat</span>
+        <span class="swipe">← Swipe to see the whole map →</span>
+      </figcaption>
+    </figure>
+    <ol class="jlegs reveal">
 <li class="jl-out"><b>Jeddah Airport → Makkah</b><span>Meet &amp; greet at arrivals, about 1 hour to your hotel</span></li>
 <li class="jl-stay"><b>Makkah: Ziyarat + Hotel</b><span>Umrah, Makkah Ziyarat and hotel transfers</span></li>
-<li class="jl-out"><b>Makkah → Madinah</b><span>About 450 km, then Madinah Ziyarat + hotel</span></li>
-<li class="jl-back"><b>Madinah → Makkah</b><span>Miqat stop for Ihram, then Makkah Ziyarat + hotel</span></li>
+<li class="jl-out"><b>Makkah → Madinah</b><span>About 450 km via Usfan and Khulais, then Madinah Ziyarat + hotel</span></li>
+<li class="jl-back"><b>Madinah → Makkah</b><span>Ihram at Miqat Dhul Hulaifah, then Makkah Ziyarat + hotel</span></li>
 <li class="jl-back"><b>Makkah → Jeddah Airport</b><span>On time for your flight home</span></li>
-        </ol>
-        <div class="zcards">
-          <div class="zcard reveal"><h4>Makkah Ziyarat <span class="ar">زيارات مكة</span></h4><ul><li><i class="pn gold">1</i>Jabal al-Noor</li><li><i class="pn gold">2</i>Masjid Ji'ranah</li><li><i class="pn gold">3</i>Mina</li><li><i class="pn gold">4</i>Muzdalifah</li><li><i class="pn gold">5</i>Arafat</li><li><i class="pn gold">6</i>Jabal Thawr</li><li><i class="pn gold">7</i>Masjid Aisha (Taneem)</li></ul></div>
-          <div class="zcard reveal"><h4>Madinah Ziyarat <span class="ar">زيارات المدينة</span></h4><ul><li><i class="pn green">8</i>Masjid Quba</li><li><i class="pn green">9</i>Masjid al-Qiblatain</li><li><i class="pn green">10</i>Mount Uhud</li><li><i class="pn green">11</i>Seven Mosques</li><li><i class="pn green">12</i>Jannat al-Baqi</li><li><i class="pn green">13</i>Date Farms</li></ul></div>
-        </div>
-        <p class="route-note reveal">Flying into Madinah? We run the same loop starting at Madinah Airport (MED) and ending at Jeddah Airport (JED).</p>
-      </div>
+    </ol>
+    <div class="zcards">
+      <div class="zcard reveal"><h4>Makkah Ziyarat <span class="ar">زيارات مكة</span></h4><ul><li><i class="pn gold">1</i>Jabal al-Noor</li><li><i class="pn gold">2</i>Masjid Ji'ranah</li><li><i class="pn gold">3</i>Mina</li><li><i class="pn gold">4</i>Muzdalifah</li><li><i class="pn gold">5</i>Arafat</li><li><i class="pn gold">6</i>Jabal Thawr</li><li><i class="pn gold">7</i>Masjid Aisha (Taneem)</li></ul></div>
+      <div class="zcard reveal"><h4>Madinah Ziyarat <span class="ar">زيارات المدينة</span></h4><ul><li><i class="pn green">8</i>Masjid Quba</li><li><i class="pn green">9</i>Masjid al-Qiblatain</li><li><i class="pn green">10</i>Mount Uhud</li><li><i class="pn green">11</i>Seven Mosques</li><li><i class="pn green">12</i>Jannat al-Baqi</li><li><i class="pn green">13</i>Date Farms</li></ul></div>
+      <div class="zcard reveal"><h4>Along the way <span class="ar">على الطريق</span></h4><ul><li><i class="pn miq">M</i>Miqat Dhul Hulaifah (Abyar Ali), Madinah</li><li><i class="pn miq">M</i>Miqat Al-Juhfah, near Rabigh</li><li><i class="pn rail"></i>Haramain train: Makkah, Jeddah, KAIA Airport, KAEC, Madinah</li><li><i class="pn town"></i>On the road: Usfan, Khulais, Rabigh, Badr</li><li><i class="pn air"></i>Airports: Jeddah (JED) &amp; Madinah (MED)</li><li><i class="pn town"></i>Day trips: Taif &amp; Badr</li></ul></div>
     </div>
+    <p class="route-note reveal">Flying into Madinah? We run the same loop starting at Madinah Airport (MED) and ending at Jeddah Airport (JED).</p>
   </div>
 </section>
 
