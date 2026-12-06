@@ -7,7 +7,7 @@ Jeddah airport pickup, Makkah ⇄ Madinah transfers, hotel transfers, and Makkah
 
 ```
 index.html        The whole website (HTML, CSS and JavaScript)
-images/           Photos (kaaba-day.jpg is the hero image)
+images/           Photos (see the Images section below)
 favicon.svg       Browser tab icon
 vercel.json       Vercel settings (clean URLs, image caching)
 ```
@@ -30,12 +30,23 @@ Then open http://localhost:8080
 
 Every push to `main` redeploys the site automatically.
 
-## Before going live
+## Contact settings
 
-In `index.html`, replace the placeholders:
+Set near the bottom of `index.html`:
 
-- `const WHATSAPP_NUMBER = "9665XXXXXXXX";` (near the bottom) with the real WhatsApp number, digits only with country code
-- `+966 5X XXX XXXX` (booking section and footer) with the real phone number
-- `info@amapaktransport.com` with the real email address
+- `WHATSAPP_NUMBER`: Saudi Arabia main bookings, +966 56 180 3464
+- `US_WHATSAPP_NUMBER`: USA local support, +1 646-476-0245 (booking requests from "USA" go here)
+
+Email: info@amapaktransportation.com
+
+## Images
+
+```
+images/kaaba-page.jpg              Hero book, left page (Makkah)
+images/madinah-dome.jpg            Hero book, right page (Madinah)
+images/kaaba-day.jpg               Makkah Ziyarat section
+images/madinah-masjid-nabawi.jpg   Madinah Ziyarat section
+images/camry.webp, gmc.webp, staria.webp   Fleet cards (transparent background)
+```
 
 Author: Muhammad Mehrose
