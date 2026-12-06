@@ -456,7 +456,7 @@ a.contact-line:hover b{color:var(--gold-soft)}
 .journey{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:48px;align-items:start}
 .jmap{margin:0;background:#fbf5e6;border-radius:28px;padding:12px;box-shadow:0 40px 80px -30px rgba(0,0,0,.55);border:1px solid rgba(232,211,154,.35);}
 .jmap-svg{display:block;width:100%;height:auto;border-radius:20px}
-.mroute{stroke-dasharray:12 9;animation:flow 1.4s linear infinite}
+.mroute{stroke-dasharray:12 9;animation:flow 3.2s linear infinite}
 .pulse{transform-box:fill-box;transform-origin:center;animation:pulseRing 2.4s ease-out infinite}
 @keyframes pulseRing{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.2);opacity:0}}
 .jkey{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;padding:12px 8px 4px;font-size:.78rem;font-weight:700;color:var(--green-900)}
@@ -546,6 +546,40 @@ img{height:auto}
   .route .jlegs li{padding:6px 0 6px 56px}
   .route .jlegs li::before{top:2px}
   .route .jmap{padding:8px;border-radius:22px}
+}
+
+/* =========== v6: STANDARD SCALE (less zoomed-in) =========== */
+html{font-size:15px}
+section{padding:88px 0}
+.sec-head{margin-bottom:44px}
+.sec-head h2{font-size:clamp(1.85rem,3.1vw,2.6rem);margin:10px 0 12px}
+.sec-head p{font-size:1rem}
+.sec-head .ar-tag{font-size:1.3rem}
+.hero h1{font-size:clamp(2.1rem,min(4vw,6.6vh),3.6rem)}
+.hero p.lead{font-size:clamp(.95rem,1.7vh,1.05rem);max-width:500px}
+.bismillah{font-size:clamp(1.2rem,2.2vh,1.6rem)}
+.btn{padding:12px 22px;font-size:.9rem}
+.hbook{width:min(100%,560px,calc((100svh - 210px) * 1.32))}
+.city-text h3,.pkg-main h3{font-size:clamp(1.8rem,2.8vw,2.3rem)}
+.city-text .ar-big{font-size:2.1rem}
+.book-text h2{font-size:clamp(2rem,3.4vw,2.8rem)}
+.quote-card{padding:60px 48px 46px}
+.q-ar{font-size:clamp(1.6rem,3vw,2.3rem)}
+.usa-text h3{font-size:1.6rem}
+.svc h3{font-size:1.12rem}
+.why-item,.step,.offer{padding:24px 20px}
+.jlegs b{font-size:.95rem}
+@media (max-width:620px){
+  html{font-size:14.5px}
+  section{padding:64px 0}
+  .sec-head{margin-bottom:32px}
+  .sec-head h2{font-size:1.75rem}
+  .hero h1{font-size:2.05rem}
+  .hero-grid{padding:96px 0 64px;gap:32px}
+  .quote-card{padding:52px 20px 28px}
+  .svc{padding:24px 20px 22px}
+  .city-row{gap:28px;margin-bottom:56px}
+  form.book{padding:24px 18px}
 }
 </style>
 </head>
@@ -1017,7 +1051,7 @@ img{height:auto}
 <g fill="none" stroke-linecap="round"><path d="M213.0 338.6 Q 205 255 145.8 201.8" stroke="#d4a64a" stroke-width="4.5" class="mroute" marker-end="url(#mA1)"/><path d="M151.8 195.8 C163.1 206.8 196.8 244.4 220.0 262.0 C243.2 279.6 268.2 293.4 291.0 301.6 C313.8 309.8 315.5 311.5 357.0 311.2 C398.5 310.9 472.8 303.2 540.0 300.0 C607.2 296.8 691.7 299.0 760.0 292.0 C828.3 285.0 903.1 267.4 950.0 258.0 C996.9 248.6 1025.9 239.3 1041.1 235.6" stroke="#d4a64a" stroke-width="4.5" class="mroute" marker-end="url(#mA1)"/><path d="M1043.1 251.6 C1027.6 255.7 997.2 266.3 950.0 276.0 C902.8 285.7 828.3 303.0 760.0 310.0 C691.7 317.0 607.2 314.8 540.0 318.0 C472.8 321.2 399.2 328.9 357.0 329.2 C314.8 329.5 311.8 328.1 287.0 319.6 C262.2 311.1 231.9 297.0 208.0 278.0 C184.1 259.0 154.5 217.8 143.8 205.8" stroke="#1a9a62" stroke-width="4.5" class="mroute" marker-end="url(#mA2)"/><path d="M133.8 201.8 Q 150 290 201.0 344.6" stroke="#1a9a62" stroke-width="4.5" class="mroute" marker-end="url(#mA2)"/></g>
 <g font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800"><text dy="-10" fill="#9a7426"><textPath href="#lp2" startOffset="40%">Makkah → Madinah · about 450 km</textPath></text><text dy="22" fill="#0d6b44"><textPath href="#lp3" startOffset="60%">Madinah → Makkah (return)</textPath></text></g>
 <text x="236" y="236" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#9a7426">about 80 km</text>
-<circle r="6.5" fill="#fff" stroke="#0a4a30" stroke-width="2.5"><animateMotion dur="16s" repeatCount="indefinite" path="M213.0 338.6 Q 205 255 145.8 201.8 L151.8 195.8 L151.8 195.8 C163.1 206.8 196.8 244.4 220.0 262.0 C243.2 279.6 268.2 293.4 291.0 301.6 C313.8 309.8 315.5 311.5 357.0 311.2 C398.5 310.9 472.8 303.2 540.0 300.0 C607.2 296.8 691.7 299.0 760.0 292.0 C828.3 285.0 903.1 267.4 950.0 258.0 C996.9 248.6 1025.9 239.3 1041.1 235.6 L1043.1 251.6 L1043.1 251.6 C1027.6 255.7 997.2 266.3 950.0 276.0 C902.8 285.7 828.3 303.0 760.0 310.0 C691.7 317.0 607.2 314.8 540.0 318.0 C472.8 321.2 399.2 328.9 357.0 329.2 C314.8 329.5 311.8 328.1 287.0 319.6 C262.2 311.1 231.9 297.0 208.0 278.0 C184.1 259.0 154.5 217.8 143.8 205.8 L133.8 201.8 Q 150 290 201.0 344.6 Z"/></circle>
+<circle r="6.5" fill="#fff" stroke="#0a4a30" stroke-width="2.5"><animateMotion dur="60s" repeatCount="indefinite" path="M213.0 338.6 Q 205 255 145.8 201.8 L151.8 195.8 L151.8 195.8 C163.1 206.8 196.8 244.4 220.0 262.0 C243.2 279.6 268.2 293.4 291.0 301.6 C313.8 309.8 315.5 311.5 357.0 311.2 C398.5 310.9 472.8 303.2 540.0 300.0 C607.2 296.8 691.7 299.0 760.0 292.0 C828.3 285.0 903.1 267.4 950.0 258.0 C996.9 248.6 1025.9 239.3 1041.1 235.6 L1043.1 251.6 L1043.1 251.6 C1027.6 255.7 997.2 266.3 950.0 276.0 C902.8 285.7 828.3 303.0 760.0 310.0 C691.7 317.0 607.2 314.8 540.0 318.0 C472.8 321.2 399.2 328.9 357.0 329.2 C314.8 329.5 311.8 328.1 287.0 319.6 C262.2 311.1 231.9 297.0 208.0 278.0 C184.1 259.0 154.5 217.8 143.8 205.8 L133.8 201.8 Q 150 290 201.0 344.6 Z"/></circle>
 <circle cx="291.0" cy="301.6" r="4" fill="#fff" stroke="#8a7550" stroke-width="2"/><text x="291.0" y="287.6" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#7a6544">Usfan</text>
 <circle cx="357.0" cy="311.2" r="4" fill="#fff" stroke="#8a7550" stroke-width="2"/><text x="357.0" y="297.2" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#7a6544">Khulais</text>
 <circle cx="555.0" cy="380.8" r="4" fill="#fff" stroke="#8a7550" stroke-width="2"/><text x="555.0" y="402.8" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#7a6544">Rabigh</text>
